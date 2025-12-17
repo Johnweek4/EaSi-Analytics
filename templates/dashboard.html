@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EaSi Analytics Report</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #eef1f7;
+        }
+
+        .card {
+            border-radius: 18px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #4e73df, #224abe);
+            color: white;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .insight-box {
+            background: #f8f9fc;
+            border-left: 6px solid #4e73df;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .recommend-box {
+            background: #f1fdf6;
+            border-left: 6px solid #1cc88a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-4 mb-5">
+
+    <h3 class="mb-4">📊 EaSi Analytics – Business Intelligence Report</h3>
+
+    <div class="card p-4 mb-4">
+        {{ visual | safe }}
+    </div>
+
+    <div class="card p-4 mb-4 highlight">
+        <h5><i class="bi bi-stars"></i> Executive Insight</h5>
+        <p class="mb-0">{{ insight }}</p>
+    </div>
+
+    <div class="card p-4 mb-4">
+        <h5 class="section-title"><i class="bi bi-bar-chart-line"></i> Analysis Summary</h5>
+        <p><strong>Detected Task:</strong> {{ task }}</p>
+        <p><strong>Primary Metric:</strong> {{ metric }}</p>
+        <p><strong>Best Score:</strong> {{ best_score }}</p>
+    </div>
+
+    <div class="card p-4 mb-4">
+        <h5 class="section-title"><i class="bi bi-lightbulb"></i> Business Insights</h5>
+
+        {% for insight in business_insights %}
+        <div class="insight-box">
+            {{ insight }}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="card p-4 mb-4">
+        <h5 class="section-title"><i class="bi bi-graph-up-arrow"></i> Recommendations</h5>
+
+        {% for rec in business_recommendations %}
+        <div class="recommend-box">
+            {{ rec }}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="card p-4 mb-4">
+        <h5 class="section-title"><i class="bi bi-info-circle"></i> How This Report Was Generated</h5>
+        <p>{{ reasoning }}</p>
+    </div>
+
+    <a href="/" class="btn btn-secondary">
+        Run Another Analysis
+    </a>
+
+</div>
+
+</body>
+</html>

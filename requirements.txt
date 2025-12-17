@@ -1,0 +1,9 @@
+flask
+pandas
+numpy
+matplotlib
+seaborn
+scipy
+statsmodels
+mysql-connector-python
+sqlalchemy
